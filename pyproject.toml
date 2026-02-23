@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certbot-dns-plesk-auth-key"
+version = "1.0.0"
+description = "Plesk DNS Authenticator plugin for Certbot using API key authentication"
+license = {text = "GPLv3+"}
+authors = [
+    {name = "Aaron Akeret", email = "aaron@itfactory.ch"},
+]
+requires-python = ">=3.6"
+keywords = ["certbot", "plesk", "dns", "letsencrypt"]
+dependencies = [
+    "acme>=0.31.0",
+    "certbot>=1.18.0",
+    "setuptools",
+    "requests",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Plugins",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Security",
+    "Topic :: System :: Installation/Setup",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+
+[project.readme]
+content-type = "text/markdown"
+file = "README.md"
+
+[project.urls]
+Homepage = "https://github.com/itfactory-ch/certbot-dns-plesk"
+Repository = "https://github.com/itfactory-ch/certbot-dns-plesk.git"
+Issues = "https://github.com/itfactory-ch/certbot-dns-plesk/issues"
+
+[project.entry-points."certbot.plugins"]
+"dns-plesk" = "certbot_dns_plesk.dns_plesk:Authenticator"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["tests", "hooks"]
